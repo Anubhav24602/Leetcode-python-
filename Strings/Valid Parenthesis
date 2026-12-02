@@ -1,0 +1,20 @@
+class Solution(object):
+    def isValid(self, s):
+        brackets_mapping = {
+            "}": "{",
+            ")": "(",
+            "]": "["
+        }
+
+        stack = []
+
+        for ch in s:
+            if ch in brackets_mapping.values():
+                stack.append(ch)
+            else:
+                if stack and stack[-1] == brackets_mapping[ch]:
+                    stack.pop()
+                else:
+                    return False
+
+        return True if not stack else False
